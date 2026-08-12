@@ -53,9 +53,6 @@ docker run \
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
-# source /home/cann/8.5.0/ascend-toolkit/set_env.sh
-# source /home/cann/8.5.0/nnal/atb/set_env.sh
-
 set -x
 ENGINE=${1:-vllm}
 export CUDA_DEVICE_MAX_CONNECTIONS=1 # For megatron communication/computation overlapping
@@ -79,7 +76,6 @@ CKPTS_DIR=${CKPTS_DIR:-"${RAY_DATA_HOME}/ckpts/${project_name}/${exp_name}"}
 TRAIN_FILE=${TRAIN_FILE:-"/root/data/geo3k/train.parquet"}
 TEST_FILE=${TEST_FILE:-"/root/data/geo3k/test.parquet"}
 
-# Rollout Correction parameters (sequence-level TIS + geometric RS)
 rollout_is=sequence
 rollout_is_threshold=2.0
 rollout_is_batch_normalize=true
