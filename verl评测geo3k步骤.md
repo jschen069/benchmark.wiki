@@ -47,9 +47,9 @@ docker run \
 2、将数据集放在指定位置，参考https://verl.readthedocs.io/en/latest/ascend_tutorial/get_start/quick_start.html
 3、执行脚本 脚本为
 
-`ray stop --force
+`
+ray stop --force
 
-# 容器内部CANN 无需修改
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
