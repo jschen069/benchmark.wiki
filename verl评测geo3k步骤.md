@@ -46,6 +46,8 @@ docker run \
 `
 #### 3、将数据集放在指定位置
 
+数据集源：https://huggingface.co/datasets/hiyouga/geometry3k
+
 参考https://verl.readthedocs.io/en/latest/ascend_tutorial/get_start/quick_start.html
 --local_dataset_path 是自己下载geo3k的存放parquet文件的路径
 
