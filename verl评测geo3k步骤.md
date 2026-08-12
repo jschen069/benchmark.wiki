@@ -1,7 +1,9 @@
 Welcome to the benchmark wiki!
 
 1、docker pull --platform=linux/amd64 quay.io/ascend/verl:v0.8.0-cann9.0.0-torch_npu2.9.0.post2-a3-ubuntu22.04-py3.11-vllm
-2、docker load 
+2、
+
+docker load 
 `# Update the vllm-ascend image
 export IMAGE=quay.io/ascend/verl:v0.8.0-cann9.0.0-torch_npu2.9.0.post2-a3-ubuntu22.04-py3.11-vllm
 export NAME=vllm-ascend-cjs-verl
@@ -45,7 +47,12 @@ docker run \
 -it $IMAGE bash
 `
 2、将数据集放在指定位置，参考https://verl.readthedocs.io/en/latest/ascend_tutorial/get_start/quick_start.html
-3、执行脚本 脚本为
+cd /verl
+python3 examples/data_preprocess/geo3k.py --local_dataset_path /download/path/hf_data/geo3k/
+
+3、
+vi start.sh
+内容为：（注意其中的data_path，model_path，MODEL_PATH 都是自定义的，要求需要自己根据路径来填写，而且不要多添加"/"）
 
 `
 ray stop --force
@@ -152,4 +159,5 @@ python3 -m verl.trainer.main_ppo \
     trainer.test_freq=-1 \
     trainer.total_epochs=15 $@ 2>&1 | tee A3_train_verl_qwen3_vl_2b_$(date +%Y%m%d_%H%M%S).log`
 
-4、查看结果
+4、chmod 777 start.sh
+5、查看结果
