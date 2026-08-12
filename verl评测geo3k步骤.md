@@ -47,8 +47,14 @@ docker run \
 #### 3、将数据集放在指定位置
 
 参考https://verl.readthedocs.io/en/latest/ascend_tutorial/get_start/quick_start.html
-cd /verl
+--local_dataset_path 是自己下载geo3k的存放parquet文件的路径
+
+`cd /verl
 python3 examples/data_preprocess/geo3k.py --local_dataset_path /download/path/hf_data/geo3k/
+`
+
+
+
 
 ### 4、创建脚本
 vi start.sh
