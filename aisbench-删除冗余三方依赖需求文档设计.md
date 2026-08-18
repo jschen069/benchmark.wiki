@@ -2,18 +2,16 @@
 
 | 项 | 内容 |
 |---|---|
-| 关联 Issue | [#406](https://github.com/AISBench/benchmark/issues/406) AISBench benchmark 三方依赖必要性分析与消减报告 |
-| 关联 PR | [#461](https://github.com/AISBench/benchmark/pull/461) 0812 delete pkg |
-| 影响文件 | `requirements/runtime.txt`、`ais_bench/benchmark/datasets/ifbench/ifbench.py` |
+| 影响文件 | `requirements/runtime.txt`|
 | 文档日期 | 2026-08-18 |
 
 ## 一、背景
 
 ### 1.1 问题来源
 
-`requirements/runtime.txt` 声明了项目全部运行时依赖。经 Issue #406《AISBench benchmark 三方依赖必要性分析与消减报告》逐项分析，发现其中存在一批「声明了、但全仓库没有任何代码引用」的死依赖——它们从项目初始化阶段（继承自上游 OpenCompass 工程）带入，既不被主代码 import，也不被测试代码 import，更不是任何保留包的运行时传递依赖。
+`requirements/runtime.txt` 声明了项目全部运行时依赖。其中存在一批「声明了、但全仓库没有任何代码引用」的死依赖——它们从项目初始化阶段（继承自上游 OpenCompass 工程）带入，既不被主代码 import，也不被测试代码 import，更不是任何保留包的运行时传递依赖。
 
-Issue #406 对运行时依赖给出的结论如下：
+对运行时依赖给出的结论如下：
 
 | 分类 | 说明 |
 |---|---|
@@ -30,7 +28,7 @@ Issue #406 对运行时依赖给出的结论如下：
 2. 引入与项目无关的版本解析与潜在依赖冲突；
 3. 误导使用者对工具真实依赖面的判断。
 
-因此，PR #461「0812 delete pkg」负责落实消减，将这 7 个死依赖从 `requirements/runtime.txt` 中删除。
+因此将这 7 个死依赖从 `requirements/runtime.txt` 中删除。
 
 ## 二、设计
 
