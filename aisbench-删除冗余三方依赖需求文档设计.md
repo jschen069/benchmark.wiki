@@ -52,19 +52,8 @@
 | `timeout_decorator` | 超时装饰器 | 同上 |
 | `typer` | CLI 框架 | CLI 已改用 `argparse` |
 
-### 2.3 保留清单及原因
 
-删除后保留的关键依赖（重点说明为何这 4 个「无直接 import」的包不删）：
-
-| 依赖 | 直接 import | 实际使用者 | 保留原因 |
-|---|---|---|---|
-| `accelerate>=0.19.0` | 无 | `transformers`（`device_map='auto'`）、`datasets`/`trl`/`peft` | 本地 HuggingFace 模型加载依赖 `device_map`，缺失 `accelerate` 会直接报错 |
-| `httpx` | 无 | `openai` SDK（OpenAI 兼容 API 调用） | OpenAI 客户端底层即 `httpx`；BFCL 依赖清单另列 `httpx-sse==0.4.0` |
-| `immutabledict` | 无 | `mmengine-lite` 的 `ConfigDict` | `from mmengine.config import ConfigDict` 遍布 50+ 文件，`mmengine-lite` 不保证自带 `immutabledict` |
-| `gradio-client` | 无 | `bfcl_eval` / HuggingFace Spaces 类推理 | BFCL 评测经 Gradio 客户端调用部分模型 |
-| `seaborn` | 无 | CIBench 数据集 | 业务保留：需执行模型生成的 seaborn 绘图代码 |
-
-### 2.4 代码变更
+### 2.3 代码变更
 
 1. **`requirements/runtime.txt`**
    - 删除 7 行：`h5py`、`json5`、`prettytable`、`rank_bm25==0.2.2`、`retrying`、`timeout_decorator`、`typer`；
