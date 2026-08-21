@@ -1,0 +1,2 @@
+### --mamba-cache-mode align的作用是什么？
+--mamba-cache-mode align 是 vLLM 中专门为混合架构模型（如 Qwen3.5、Nemotron 3.5 Lightning 等同时包含 Attention 层和 Mamba/SSM 层的模型）设计的参数，它的核心作用是将 Mamba 层的循环状态缓存（state_cache）按 block_size 对齐，从而支持 Mamba 层的前缀缓存（Prefix Caching）。
