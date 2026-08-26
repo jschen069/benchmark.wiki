@@ -410,6 +410,119 @@ gsm8k-token2048-prefix-cache-70_7_20260826_023358.manifest.json 查看
 <img width="1963" height="839" alt="image" src="https://github.com/user-attachments/assets/f4ce68dc-49b0-404b-98b1-ec1bd13dc1fb" />
 
 
+截断分布 命中率90%
+
+<img width="1037" height="1038" alt="image" src="https://github.com/user-attachments/assets/abd49717-f59c-49b1-9495-c8f08c451a68" />
+
+
+执行完ais-bench-prefix-cache inspect --scenario ./scenario.json后
+
+```
+{
+  "run_id": "gsm8k-token2048-prefix-cache-70_7",
+  "mode": "warmup",
+  "requested_target_hit_rate": 0.9,
+  "effective_target_hit_rate": 0.900014553922282,
+  "theoretical_hit_rate": 0.900014553922282,
+  "reachable_min": 0.0,
+  "reachable_max": 0.9888905059913646,
+  "target_reachable": true,
+  "group_reachability": {
+    "group-0": {
+      "reachable_min": 0.0,
+      "reachable_max": 0.9888905059913646
+    }
+  },
+  "groups": {
+    "group-0": 20
+  },
+  "input_tokens": {
+    "bins": [
+      {
+        "count": 1,
+        "max": 641,
+        "min": 641
+      },
+      {
+        "count": 1,
+        "max": 764,
+        "min": 764
+      },
+      {
+        "count": 1,
+        "max": 835,
+        "min": 835
+      },
+      {
+        "count": 7,
+        "max": 997,
+        "min": 956
+      },
+      {
+        "count": 3,
+        "max": 1054,
+        "min": 1035
+      },
+      {
+        "count": 3,
+        "max": 1109,
+        "min": 1083
+      },
+      {
+        "count": 2,
+        "max": 1204,
+        "min": 1192
+      },
+      {
+        "count": 2,
+        "max": 1360,
+        "min": 1322
+      }
+    ],
+    "max": 1360,
+    "mean": 1030.65,
+    "min": 641,
+    "p50": 1016.0,
+    "p90": 1215.8000000000002,
+    "p95": 1323.8999999999999,
+    "p99": 1352.78,
+    "total": 20613
+  },
+  "output_tokens": {
+    "bins": [
+      {
+        "count": 20,
+        "max": 32,
+        "min": 32
+      }
+    ],
+    "max": 32,
+    "mean": 32.0,
+    "min": 32,
+    "p50": 32.0,
+    "p90": 32.0,
+    "p95": 32.0,
+    "p99": 32.0,
+    "total": 640
+  },
+  "dp_route_counts": {},
+  "sends_requests": false,
+  "log": "/workspace/benchmark/outputs/gsm8k-token2048-prefix-cache-70_7_20260826_025353/log/gsm8k-token2048-prefix-cache-70_7_20260826_025353.inspect.log"
+}
+```
+
+执行完
+数据分布
+<img width="427" height="883" alt="image" src="https://github.com/user-attachments/assets/60d3123e-fb2f-4982-9ad5-af36baf2aa56" />
+
+命中率：
+<img width="738" height="678" alt="image" src="https://github.com/user-attachments/assets/04cc3cb2-d4b7-4153-9924-1e09eb15cc39" />
+
+执行命令查看sha值是否被人改动
+ais-bench-prefix-cache validate --manifest  outputs/gsm8k-token2048-prefix-cache-70_7_20260826_025353/result/gsm8k-token2048-prefix-cache-70_7_20260826_025353.manifest.json
+
+<img width="1387" height="84" alt="image" src="https://github.com/user-attachments/assets/44fc2af8-07c1-4a4f-a58e-4c18b23a3779" />
+
 
 
 
