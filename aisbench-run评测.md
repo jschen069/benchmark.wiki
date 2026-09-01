@@ -670,4 +670,110 @@
 
 ```
 
+### 多dp warmup 截断分布，固定长度，多组前缀，长度按照从短到长发送
+
+```
+{
+  "schema_version": "1.0",
+  "run": {
+    "run_id": "gsm8k-token2048-prefix-cache-70_8",
+    "random_seed": 42,
+    "output_dir": "./outputs/gsm8k-token2048-prefix-cache-70_8"
+  },
+  "tokenizer": {
+    "path": "/home/weights/Qwen3-8B",
+    "block_size": 128,
+    "trust_remote_code": false
+  },
+  "corpus": {
+    "path": "ais_bench/datasets/gsm8k/test.jsonl",
+    "field": "question",
+    "selection": {
+      "mode": "random"
+    }
+  },
+  "requests": {
+    "count": 20,
+    "input_length": {
+      "mode": "range",
+      "ranges": [
+        {"min": 512, "max": 1024, "count": 20}
+      ]
+    },
+    "output_length": {"mode": "fixed", "value": 1024}
+  },
+  "output": {
+    "output_key": null
+  },
+  "prefix_cache": {
+    "mode": "warmup",
+    "target_hit_rate": 0.6,
+    "seed_blocks": 1,
+    "minimum_non_shared_length": 128,
+    "groups": {"count": 2, "assignment": {"mode": "uniform"}},
+    "order": {"strategy": "input_len_asc"}
+  },
+  "service": {
+    "inference_url": "http://127.0.0.1:8005/v1/completions",
+    "metrics_url": "http://127.0.0.1:8005/metrics",
+    "reset_url": "http://127.0.0.1:8005/reset_prefix_cache",
+    "model": "qwen3",
+    "dp_size": 2,
+    "assume_empty_cache": false,
+    "engine_label_map": {},
+    "timeout_seconds": 30,
+    "api_key": "",
+    "poll_interval_seconds": 5.0
+  },
+  "validation": {"target_warning_pp": 1.0, "actual_warning_pp": 5.0},
+  "aisbench": {
+    "config": "./plugins/prefix_cache/config_examples/prefix_cache_perf.py",
+    "work_dir": "./outputs/aisbench-prefix-cache-60",
+    "extra_args": [],
+    "dataset": {
+      "abbr": null,
+      "input_columns": ["question", "max_out_len"],
+      "output_column": "answer",
+      "prompt_template": "{question}",
+      "pred_role": "BOT"
+    },
+    "model": {
+      "attr": "service",
+      "abbr": null,
+      "stream": true,
+      "retry": 2,
+      "batch_size": 2,
+      "generation_kwargs": {
+        "temperature": 0,
+        "ignore_eos": true
+      }
+    }
+  }
+}
+
+```
+cli终端回显
+<img width="1149" height="440" alt="image" src="https://github.com/user-attachments/assets/fc4cc5c9-6ce5-4882-8508-ee39b9e22735" />
+
+执行prepare流程
+<img width="1361" height="135" alt="image" src="https://github.com/user-attachments/assets/2ef801de-304b-421b-98f5-e4665b4e9312" />
+
+gsm8k-token2048-prefix-cache-70_8_20260901_081348.analysis.json
+<img width="603" height="795" alt="image" src="https://github.com/user-attachments/assets/a2b18f45-054f-4fa4-a0e4-b1c2ec4fe259" />
+
+执行run流程
+<img width="1427" height="326" alt="image" src="https://github.com/user-attachments/assets/256b0b47-d38a-4988-8053-892b4ae893f4" />
+
+<img width="524" height="459" alt="image" src="https://github.com/user-attachments/assets/1525bd5b-1015-4587-a798-1d7f9a4a60bc" />
+aisbench原生日志
+<img width="2106" height="1352" alt="image" src="https://github.com/user-attachments/assets/78305a4b-7e28-4714-813c-7cfeea43b514" />
+总体命中率
+<img width="856" height="761" alt="image" src="https://github.com/user-attachments/assets/63d7a03e-1672-46ed-9069-3da279736c85" />
+
+
+
+
+
+
+
 
