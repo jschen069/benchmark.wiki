@@ -1,4 +1,30 @@
-在 Prefix Cache 场景中，实际执行顺序并不是简单的 `load → model → infer`，而是：
+```
+PrefixCacheDataset.load
+    ↓
+PrefixCacheGenInferencer.get_data_list
+    ↓
+PrefixCacheGenInferencer.do_request
+    ↓
+GenInferencer.do_request
+    ↓
+VLLMPrefixCacheAPI.generate
+    ↓
+VLLMPrefixCacheAPI.get_request_body
+    ↓
+添加内部 dp_rank
+    ↓
+VLLMPrefixCacheAPI._payload_and_headers
+    ↓
+内部 dp_rank 转换为 X-data-parallel-rank
+    ↓
+stream_infer / text_infer
+    ↓
+POST vLLM /v1/completions
+    ↓
+解析响应并记录时间点
+    ↓
+保存 AISBench predictions/performance
+```
 
 ```text
 生成配置
