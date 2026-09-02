@@ -1,3 +1,39 @@
+```mermaid
+flowchart TD
+    A["Shell: ais-bench-prefix-cache run"] --> B["setup.py: console_scripts"]
+    B --> C["cli.py: console_main()"]
+    C --> D["cli.py: main()"]
+    D --> E["runtime.py: run_scenario()"]
+
+    E --> F{"Manifest 是否存在"}
+    F -- 否 --> G["pipeline.py: prepare_scenario()"]
+    G --> H["generation.py: 构造 Prompt/理论命中率"]
+    H --> I["artifacts.py: 落盘并校验"]
+    F -- 是 --> I
+
+    I --> J["VLLMClient.precheck()"]
+    J --> K["VLLMClient.reset()"]
+    K --> L{"warmup 模式?"}
+    L -- 是 --> M["warm_every_group_rank()"]
+    L -- 否 --> N["跳过插件 warmup"]
+    M --> O["snapshot(): baseline"]
+    N --> O
+
+    O --> P["render_aisbench_config()"]
+    P --> Q["启动 AISBench 子进程"]
+    Q --> R["PrefixCacheDataset.load()"]
+    R --> S["PrefixCacheGenInferencer"]
+    S --> T["VLLMPrefixCacheAPI"]
+    T --> U["vLLM /v1/completions"]
+
+    Q --> V["父进程周期轮询 KV Cache"]
+    U --> W["AISBench 子进程退出"]
+    W --> X["snapshot(): after"]
+    X --> Y["diff_metrics()"]
+    Y --> Z["更新 analysis.json"]
+```
+
+
 ```
 PrefixCacheDataset.load
     ↓
