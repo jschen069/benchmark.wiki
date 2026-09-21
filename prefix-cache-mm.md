@@ -176,6 +176,8 @@
 <img width="2040" height="1299" alt="image" src="https://github.com/user-attachments/assets/eb0a074c-e2c4-433e-a384-e0f64efbae4e" />
 
 ### 执行ais-bench-prefix-cache run --scenario ./scenario.json命令
+<img width="1913" height="1067" alt="image" src="https://github.com/user-attachments/assets/1e11edea-2073-482b-9abf-ba33ab54afc1" />
+
 
 
 
