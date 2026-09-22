@@ -92,4 +92,21 @@ work_dir = "outputs/llm_io_replay/"
 
 执行ais_bench ais_bench/configs/performance_benchmark/llm_io_replay_glm51.py --mode perf
 
+s9fkf_input_14-25round_150users_2500_redacted_fix.txt文本
+
+<img width="1408" height="349" alt="image" src="https://github.com/user-attachments/assets/8ce38dd7-1da7-4f94-9ee0-02a527b12a79" />
+
+<img width="1756" height="1248" alt="image" src="https://github.com/user-attachments/assets/dd6b7953-d837-4226-ab77-91b66cd10c57" />
+
 <img width="1777" height="1346" alt="image" src="https://github.com/user-attachments/assets/085c6e11-816d-46d1-a7ab-a28854e9210e" />
+
+
+79dw4_input_14-22round_150users_2300_redacted_fix.txt
+
+<img width="1383" height="332" alt="image" src="https://github.com/user-attachments/assets/8138a1b7-ca39-4dc0-8120-db2579c34ac4" />
+
+<img width="1718" height="1264" alt="image" src="https://github.com/user-attachments/assets/a27a1ebb-9021-4ac2-8aad-c28f13a5a310" />
+
+
+
+
