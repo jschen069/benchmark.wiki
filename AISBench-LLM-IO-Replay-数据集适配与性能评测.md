@@ -6,10 +6,9 @@
 
 | 数据集 | Linux 路径示例 | 全量请求数 |
 | --- | --- | ---: |
-| s9fkf | `/data/s9fkf_input_14-25round_150users_2500_redacted_fix.txt` | 2500 |
-| 79dw4 | `/data/79dw4_input_14-22round_150users_2300_redacted_fix.txt` | 2300 |
+| s9fkf | `/data/s9fkf_input_14-25round_150users_2500_redacted.txt` | 2500 |
+| 79dw4 | `/data/79dw4_input_14-22round_150users_2300_redacted.txt` | 2300 |
 
-建议只使用 `_fix.txt` 文件，并保持 `repair_redacted=False`。这样可以在正式压测前暴露输入数据问题，避免运行时修复改变请求内容。
 
 ## 2. 前置条件
 
