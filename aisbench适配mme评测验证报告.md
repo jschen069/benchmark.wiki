@@ -1,0 +1,194 @@
+### aisbench运行配置
+```
+from ais_bench.benchmark.models import VLLMCustomAPIChat
+from ais_bench.benchmark.utils.postprocess.model_postprocessors import extract_non_reasoning_content
+
+models = [
+    dict(
+        attr="service",
+        type=VLLMCustomAPIChat,
+        abbr="vllm-api-general-chat",
+        path="/home/weights/Qwen3.5-35B-A3B",
+        model="qwen3.5",
+        stream=False,
+        request_rate=0,
+        use_timestamp=False,
+        retry=2,
+        api_key="",
+        host_ip="localhost",
+        host_port=8005,
+        url="",
+        max_out_len=16384,
+        batch_size=16,
+        trust_remote_code=False,
+        generation_kwargs=dict(
+            temperature=0,
+            ignore_eos=False,
+            enable_thinking=False,
+        ),
+        pred_postprocessor=dict(type=extract_non_reasoning_content),
+    )
+]
+
+```
+### aisbench运行结果
+
+```
+root@ascend910c-05:/workspace/benchmark# ais_bench --models vllm_api_general_chat --datasets mme_gen_base64 --num-prompts 10
+[W929 03:02:17.914829410 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[2026-09-29 03:02:23,995] [ais_bench] [INFO] Loading vllm_api_general_chat: /workspace/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_general_chat.py
+[2026-09-29 03:02:24,001] [ais_bench] [INFO] Loading mme_gen_base64: /workspace/benchmark/ais_bench/benchmark/configs/./datasets/mme/mme_gen_base64.py
+[2026-09-29 03:02:24,003] [ais_bench] [INFO] Loading example: /workspace/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-09-29 03:02:24,038] [ais_bench] [INFO] Current exp folder: outputs/default/20260929_030211
+[2026-09-29 03:02:24,038] [ais_bench] [INFO] Keeping the first 10 prompts for dataset [mme]
+[2026-09-29 03:02:24,139] [ais_bench] [INFO] Starting inference tasks...
+[2026-09-29 03:02:24,144] [ais_bench] [INFO] Partitioned into 1 tasks.
+[2026-09-29 03:02:24,172] [ais_bench] [INFO] Launch TasksMonitor, PID: 23017, Refresh interval: 0.5, Run in background: False
+[2026-09-29 03:02:24,172] [ais_bench] [INFO] Start launch task state board ...
++---------------------------+-----------+---------------------------------------------------+-------------+----------+------------------------------------------+---------------------------------------------------+
+| Task Name                 |   Process | Progress                                          | Time Cost   | Status   | Log Path                                 | Extend Parameters                                 |
++===========================+===========+===================================================+=============+==========+==========================================+===================================================+
+| vllm-api-general-chat/mme |     23021 | [##############################] 10/10 [0.1 it/s] | 0:13:38     | finish   | logs/infer/vllm-api-general-chat/mme.out | {'POST': 10, 'RECV': 10, 'FINISH': 10, 'FAIL': 0} |
++---------------------------+-----------+---------------------------------------------------+-------------+----------+------------------------------------------+---------------------------------------------------+
+[2026-09-29 03:16:21,215] [ais_bench] [INFO] Inference tasks completed.
+[2026-09-29 03:16:21,230] [ais_bench] [INFO] Starting evaluation tasks...
+[2026-09-29 03:16:21,237] [ais_bench] [INFO] Partitioned into 1 tasks.
+[2026-09-29 03:16:21,311] [ais_bench] [INFO] Launch TasksMonitor, PID: 23610, Refresh interval: 0.5, Run in background: False
+[2026-09-29 03:16:21,311] [ais_bench] [INFO] Start launch task state board ...
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+| Task Name                 |   Process | Progress   | Time Cost   | Status   | Log Path                                | Extend Parameters   |
++===========================+===========+============+=============+==========+=========================================+=====================+
+| vllm-api-general-chat/mme |     23614 | NA         | 0:00:09     | finish   | logs/eval/vllm-api-general-chat/mme.out | None                |
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+[2026-09-29 03:16:45,637] [ais_bench] [INFO] Evaluation tasks completed.
+[2026-09-29 03:16:45,642] [ais_bench] [INFO] Summarizing evaluation results...
+dataset    version    metric         mode      vllm-api-general-chat
+---------  ---------  -------------  ------  -----------------------
+mme        e21f0f     artwork/ACC    gen                       70.00
+mme        e21f0f     artwork/ACC+   gen                       60.00
+mme        e21f0f     artwork/score  gen                      130.00
+mme        e21f0f     ACC            gen                       70.00
+mme        e21f0f     ACC+           gen                       60.00
+mme        e21f0f     Perception     gen                      130.00
+mme        e21f0f     Cognition      gen                        0.00
+mme        e21f0f     MME Score      gen                      130.00
+[2026-09-29 03:16:45,648] [ais_bench] [INFO] write summary to /workspace/benchmark/outputs/default/20260929_030211/summary/summary_20260929_030211.txt
+[2026-09-29 03:16:45,648] [ais_bench] [INFO] write csv to /workspace/benchmark/outputs/default/20260929_030211/summary/summary_20260929_030211.csv
+
+
+The markdown format results is as below:
+
+| dataset | version | metric | mode | vllm-api-general-chat |
+|----- | ----- | ----- | ----- | -----|
+| mme | e21f0f | artwork/ACC | gen | 70.00 |
+| mme | e21f0f | artwork/ACC+ | gen | 60.00 |
+| mme | e21f0f | artwork/score | gen | 130.00 |
+| mme | e21f0f | ACC | gen | 70.00 |
+| mme | e21f0f | ACC+ | gen | 60.00 |
+| mme | e21f0f | Perception | gen | 130.00 |
+| mme | e21f0f | Cognition | gen | 0.00 |
+| mme | e21f0f | MME Score | gen | 130.00 |
+
+[2026-09-29 03:16:45,648] [ais_bench] [INFO] write markdown summary to /workspace/benchmark/outputs/default/20260929_030211/summary/summary_20260929_030211.md
+```
+
+官方评测脚本：
+```
+root@ascend910c-05:/workspace/benchmark# python calculation.py --results_dir outputs/default/20260929_030211/results/vllm-api-general-chat/mme_results
+=========== Perception ===========
+total score: 130.0 
+
+         artwork  score: 130.0
+
+
+```
+
+
+### 全量aisbench
+```
+root@ascend910c-05:/workspace/benchmark# ais_bench --models vllm_api_general_chat --datasets mme_gen_base64                 
+[W929 07:19:36.936290650 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[2026-09-29 07:19:57,502] [ais_bench] [INFO] Loading vllm_api_general_chat: /workspace/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_general_chat.py
+[2026-09-29 07:19:57,511] [ais_bench] [INFO] Loading mme_gen_base64: /workspace/benchmark/ais_bench/benchmark/configs/./datasets/mme/mme_gen_base64.py
+[2026-09-29 07:19:57,516] [ais_bench] [INFO] Loading example: /workspace/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-09-29 07:19:57,586] [ais_bench] [INFO] Reusing experiements from 20260929_033553
+[2026-09-29 07:19:57,587] [ais_bench] [INFO] Current exp folder: outputs/default/20260929_033553
+[2026-09-29 07:19:57,785] [ais_bench] [INFO] Starting evaluation tasks...
+[2026-09-29 07:19:57,796] [ais_bench] [INFO] Partitioned into 1 tasks.
+[2026-09-29 07:19:58,504] [ais_bench] [INFO] Launch TasksMonitor, PID: 817, Refresh interval: 0.5, Run in background: False
+[2026-09-29 07:19:58,517] [ais_bench] [INFO] Start launch task state board ...
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+| Task Name                 |   Process | Progress   | Time Cost   | Status   | Log Path                                | Extend Parameters   |
++===========================+===========+============+=============+==========+=========================================+=====================+
+| vllm-api-general-chat/mme |       821 | NA         | 0:00:23     | finish   | logs/eval/vllm-api-general-chat/mme.out | None                |
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+[2026-09-29 07:21:27,552] [ais_bench] [INFO] Evaluation tasks completed.
+[2026-09-29 07:21:27,591] [ais_bench] [INFO] Summarizing evaluation results...
+dataset    version    metric                       mode      vllm-api-general-chat
+---------  ---------  ---------------------------  ------  -----------------------
+mme        e21f0f     existence/score              gen                      200.00
+mme        e21f0f     count/score                  gen                      178.33
+mme        e21f0f     position/score               gen                      185.00
+mme        e21f0f     color/score                  gen                      185.00
+mme        e21f0f     posters/score                gen                      173.13
+mme        e21f0f     celebrity/score              gen                      152.35
+mme        e21f0f     scene/score                  gen                      146.25
+mme        e21f0f     landmark/score               gen                      140.00
+mme        e21f0f     artwork/score                gen                      109.75
+mme        e21f0f     OCR/score                    gen                      177.50
+mme        e21f0f     commonsense_reasoning/score  gen                      174.29
+mme        e21f0f     numerical_calculation/score  gen                      200.00
+mme        e21f0f     text_translation/score       gen                      185.00
+mme        e21f0f     code_reasoning/score         gen                      192.50
+[2026-09-29 07:21:27,666] [ais_bench] [INFO] write summary to /workspace/benchmark/outputs/default/20260929_033553/summary/summary_20260929_071911.txt
+[2026-09-29 07:21:27,667] [ais_bench] [INFO] write csv to /workspace/benchmark/outputs/default/20260929_033553/summary/summary_20260929_071911.csv
+
+
+The markdown format results is as below:
+
+| dataset | version | metric | mode | vllm-api-general-chat |
+|----- | ----- | ----- | ----- | -----|
+| mme | e21f0f | existence/score | gen | 200.00 |
+| mme | e21f0f | count/score | gen | 178.33 |
+| mme | e21f0f | position/score | gen | 185.00 |
+| mme | e21f0f | color/score | gen | 185.00 |
+| mme | e21f0f | posters/score | gen | 173.13 |
+| mme | e21f0f | celebrity/score | gen | 152.35 |
+| mme | e21f0f | scene/score | gen | 146.25 |
+| mme | e21f0f | landmark/score | gen | 140.00 |
+| mme | e21f0f | artwork/score | gen | 109.75 |
+| mme | e21f0f | OCR/score | gen | 177.50 |
+| mme | e21f0f | commonsense_reasoning/score | gen | 174.29 |
+| mme | e21f0f | numerical_calculation/score | gen | 200.00 |
+| mme | e21f0f | text_translation/score | gen | 185.00 |
+| mme | e21f0f | code_reasoning/score | gen | 192.50 |
+
+[2026-09-29 07:21:27,667] [ais_bench] [INFO] write markdown summary to /workspace/benchmark/outputs/default/20260929_033553/summary/summary_20260929_071911.md
+```
+
+### 官方评测脚本
+```
+root@ascend910c-05:/workspace/benchmark# python calculation.py --results_dir outputs/default/20260929_033553/results/vllm-api-general-chat/mme_results
+=========== Perception ===========
+total score: 1647.3155262104842 
+
+         existence  score: 200.0
+         count  score: 178.33333333333331
+         position  score: 185.0
+         color  score: 185.0
+         posters  score: 173.12925170068027
+         celebrity  score: 152.3529411764706
+         scene  score: 146.25
+         landmark  score: 140.0
+         artwork  score: 109.75
+         OCR  score: 177.5
+
+
+=========== Cognition ===========
+total score: 751.7857142857142 
+
+         commonsense_reasoning  score: 174.28571428571428
+         numerical_calculation  score: 200.0
+         text_translation  score: 185.0
+         code_reasoning  score: 192.5
+```
