@@ -1,3 +1,8 @@
+### 数据集链接
+https://huggingface.co/datasets/darkyarding/MME
+### 官方脚本链接
+https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation
+
 ### vllm拉起命令
 
 ```
@@ -117,7 +122,7 @@ The markdown format results is as below:
 
 ### 官方评测脚本：
 
-脚本链接：https://huggingface.co/datasets/darkyarding/MME/blob/main/MME_Benchmark_release_version.zip 中的calculation.py 为官方计算精度脚本
+脚本链接calculation.py 为官方计算精度脚本
 
 ```
 root@ascend910c-05:/workspace/benchmark# python calculation.py --results_dir outputs/default/20260929_030211/results/vllm-api-general-chat/mme_results
