@@ -1,3 +1,24 @@
+### vllm拉起命令
+
+```
+export ASCEND_RT_VISIBLE_DEVICES=12,13,14,15
+export VLLM_SERVER_DEV_MODE=1
+vllm serve /home/weights/Qwen3.5-35B-A3B \
+    --enable-chunked-prefill \
+    --enable-prefix-caching \
+    --tensor-parallel-size 4 \
+    --served-model-name qwen3.5 \
+    --data-parallel-size 1 \
+    --trust-remote-code \
+    --dtype bfloat16 \
+    --max-model-len 65536 \
+    --gpu-memory-utilization 0.85 \
+    --max-num-seqs 16 \
+    --max-num-batched-tokens 65536 \
+    --port 8005 \
+    --allowed-local-media-path /workspace
+```
+
 ### aisbench运行配置
 ```
 from ais_bench.benchmark.models import VLLMCustomAPIChat
@@ -32,9 +53,11 @@ models = [
 
 ```
 ### aisbench运行结果
+ais_bench --models vllm_api_general_chat --datasets mme_gen_base64 --num-prompts 10
+
 
 ```
-root@ascend910c-05:/workspace/benchmark# ais_bench --models vllm_api_general_chat --datasets mme_gen_base64 --num-prompts 10
+root@ascend910c-05:/workspace/benchmark# 
 [W929 03:02:17.914829410 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
 [2026-09-29 03:02:23,995] [ais_bench] [INFO] Loading vllm_api_general_chat: /workspace/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_general_chat.py
 [2026-09-29 03:02:24,001] [ais_bench] [INFO] Loading mme_gen_base64: /workspace/benchmark/ais_bench/benchmark/configs/./datasets/mme/mme_gen_base64.py
@@ -92,7 +115,7 @@ The markdown format results is as below:
 [2026-09-29 03:16:45,648] [ais_bench] [INFO] write markdown summary to /workspace/benchmark/outputs/default/20260929_030211/summary/summary_20260929_030211.md
 ```
 
-官方评测脚本：
+### 官方评测脚本：
 ```
 root@ascend910c-05:/workspace/benchmark# python calculation.py --results_dir outputs/default/20260929_030211/results/vllm-api-general-chat/mme_results
 =========== Perception ===========
@@ -106,7 +129,9 @@ total score: 130.0
 
 ### 全量aisbench
 ```
-root@ascend910c-05:/workspace/benchmark# ais_bench --models vllm_api_general_chat --datasets mme_gen_base64                 
+ais_bench --models vllm_api_general_chat --datasets mme_gen_base64
+
+root@ascend910c-05:/workspace/benchmark#                  
 [W929 07:19:36.936290650 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
 [2026-09-29 07:19:57,502] [ais_bench] [INFO] Loading vllm_api_general_chat: /workspace/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_general_chat.py
 [2026-09-29 07:19:57,511] [ais_bench] [INFO] Loading mme_gen_base64: /workspace/benchmark/ais_bench/benchmark/configs/./datasets/mme/mme_gen_base64.py
