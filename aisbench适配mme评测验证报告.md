@@ -287,3 +287,30 @@ The markdown format results is as below:
 [2026-09-29 13:25:52,080] [ais_bench] [INFO] write markdown summary to /workspace/benchmark/outputs/default/20260929_095231/summary/summary_20260929_095231.md
 ```
 
+### 官方脚本评测
+
+```
+root@ubuntu129:/workspace/benchmark# python calculation.py --results_dir outputs/default/20260929_095231/results/vllm-api-general-chat/mme_results
+=========== Perception ===========
+total score: 1633.3672468987595 
+
+         existence  score: 195.0
+         count  score: 180.0
+         position  score: 173.33333333333334
+         color  score: 180.0
+         posters  score: 174.48979591836735
+         celebrity  score: 155.2941176470588
+         scene  score: 147.75
+         landmark  score: 139.75
+         artwork  score: 102.75
+         OCR  score: 185.0
+
+
+=========== Cognition ===========
+total score: 750.3571428571429 
+
+         commonsense_reasoning  score: 172.85714285714286
+         numerical_calculation  score: 200.0
+         text_translation  score: 185.0
+         code_reasoning  score: 192.5
+```
