@@ -225,3 +225,76 @@ total score: 751.7857142857142
          text_translation  score: 185.0
          code_reasoning  score: 192.5
 ```
+
+第二次aisbench跑全量
+
+```
+root@ubuntu129:/workspace/benchmark# ais_bench --models vllm_api_general_chat --datasets mme_gen_base64                  
+[W929 09:52:47.341071690 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[2026-09-29 09:53:01,852] [ais_bench] [INFO] Loading vllm_api_general_chat: /workspace/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_general_chat.py
+[2026-09-29 09:53:01,860] [ais_bench] [INFO] Loading mme_gen_base64: /workspace/benchmark/ais_bench/benchmark/configs/./datasets/mme/mme_gen_base64.py
+[2026-09-29 09:53:01,865] [ais_bench] [INFO] Loading example: /workspace/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-09-29 09:53:01,927] [ais_bench] [INFO] Current exp folder: outputs/default/20260929_095231
+[2026-09-29 09:53:02,127] [ais_bench] [INFO] Starting inference tasks...
+[2026-09-29 09:53:02,137] [ais_bench] [INFO] Partitioned into 1 tasks.
+[2026-09-29 09:53:02,680] [ais_bench] [INFO] Launch TasksMonitor, PID: 5425, Refresh interval: 0.5, Run in background: False
+[2026-09-29 09:53:02,691] [ais_bench] [INFO] Start launch task state board ...
++---------------------------+-----------+-------------------------------------------------------+-------------+----------+------------------------------------------+---------------------------------------------------------+
+| Task Name                 |   Process | Progress                                              | Time Cost   | Status   | Log Path                                 | Extend Parameters                                       |
++===========================+===========+=======================================================+=============+==========+==========================================+=========================================================+
+| vllm-api-general-chat/mme |      5430 | [##############################] 2374/2374 [0.1 it/s] | 3:30:22     | finish   | logs/infer/vllm-api-general-chat/mme.out | {'POST': 2374, 'RECV': 2374, 'FINISH': 2374, 'FAIL': 0} |
++---------------------------+-----------+-------------------------------------------------------+-------------+----------+------------------------------------------+---------------------------------------------------------+
+[2026-09-29 13:24:43,021] [ais_bench] [INFO] Inference tasks completed.
+[2026-09-29 13:24:43,067] [ais_bench] [INFO] Starting evaluation tasks...
+[2026-09-29 13:24:43,084] [ais_bench] [INFO] Partitioned into 1 tasks.
+[2026-09-29 13:24:43,624] [ais_bench] [INFO] Launch TasksMonitor, PID: 6218, Refresh interval: 0.5, Run in background: False
+[2026-09-29 13:24:43,633] [ais_bench] [INFO] Start launch task state board ...
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+| Task Name                 |   Process | Progress   | Time Cost   | Status   | Log Path                                | Extend Parameters   |
++===========================+===========+============+=============+==========+=========================================+=====================+
+| vllm-api-general-chat/mme |      6222 | NA         | 0:00:20     | finish   | logs/eval/vllm-api-general-chat/mme.out | None                |
++---------------------------+-----------+------------+-------------+----------+-----------------------------------------+---------------------+
+[2026-09-29 13:25:52,010] [ais_bench] [INFO] Evaluation tasks completed.
+[2026-09-29 13:25:52,038] [ais_bench] [INFO] Summarizing evaluation results...
+dataset    version    metric                       mode      vllm-api-general-chat
+---------  ---------  ---------------------------  ------  -----------------------
+mme        e21f0f     existence/score              gen                      195.00
+mme        e21f0f     count/score                  gen                      180.00
+mme        e21f0f     position/score               gen                      173.33
+mme        e21f0f     color/score                  gen                      180.00
+mme        e21f0f     posters/score                gen                      174.49
+mme        e21f0f     celebrity/score              gen                      155.29
+mme        e21f0f     scene/score                  gen                      147.75
+mme        e21f0f     landmark/score               gen                      139.75
+mme        e21f0f     artwork/score                gen                      102.75
+mme        e21f0f     OCR/score                    gen                      185.00
+mme        e21f0f     commonsense_reasoning/score  gen                      172.86
+mme        e21f0f     numerical_calculation/score  gen                      200.00
+mme        e21f0f     text_translation/score       gen                      185.00
+mme        e21f0f     code_reasoning/score         gen                      192.50
+[2026-09-29 13:25:52,080] [ais_bench] [INFO] write summary to /workspace/benchmark/outputs/default/20260929_095231/summary/summary_20260929_095231.txt
+[2026-09-29 13:25:52,080] [ais_bench] [INFO] write csv to /workspace/benchmark/outputs/default/20260929_095231/summary/summary_20260929_095231.csv
+
+
+The markdown format results is as below:
+
+| dataset | version | metric | mode | vllm-api-general-chat |
+|----- | ----- | ----- | ----- | -----|
+| mme | e21f0f | existence/score | gen | 195.00 |
+| mme | e21f0f | count/score | gen | 180.00 |
+| mme | e21f0f | position/score | gen | 173.33 |
+| mme | e21f0f | color/score | gen | 180.00 |
+| mme | e21f0f | posters/score | gen | 174.49 |
+| mme | e21f0f | celebrity/score | gen | 155.29 |
+| mme | e21f0f | scene/score | gen | 147.75 |
+| mme | e21f0f | landmark/score | gen | 139.75 |
+| mme | e21f0f | artwork/score | gen | 102.75 |
+| mme | e21f0f | OCR/score | gen | 185.00 |
+| mme | e21f0f | commonsense_reasoning/score | gen | 172.86 |
+| mme | e21f0f | numerical_calculation/score | gen | 200.00 |
+| mme | e21f0f | text_translation/score | gen | 185.00 |
+| mme | e21f0f | code_reasoning/score | gen | 192.50 |
+
+[2026-09-29 13:25:52,080] [ais_bench] [INFO] write markdown summary to /workspace/benchmark/outputs/default/20260929_095231/summary/summary_20260929_095231.md
+```
+
