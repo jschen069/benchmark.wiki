@@ -5,13 +5,14 @@
 conda create -n vabench115 python=3.11
 ```
 2、	设置环境变量
+```
 export AISBENCH_ROOT=/workspace/code/benchmark
 export VABENCH_ROOT=/workspace/code/VABench-main
 export VABENCH_CACHE_DIR=/workspace/vabench-cache
 export CONDA_ENV=vabench311_new1
 export PY=/root/miniconda3/envs/${CONDA_ENV}/bin/python3
 export CUDA_VISIBLE_DEVICES=0,1
-
+```
 3、	下载vabench源码
 
 git clone https://github.com/tanABCC/VABench.git ${VABENCH_ROOT}
