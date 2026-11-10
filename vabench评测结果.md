@@ -12,10 +12,14 @@ export CONDA_ENV=vabench311_new1
 export PY=/root/miniconda3/envs/${CONDA_ENV}/bin/python3
 export CUDA_VISIBLE_DEVICES=0,1
 3、	下载vabench源码
+
 git clone https://github.com/tanABCC/VABench.git ${VABENCH_ROOT}
+
 4、	补齐vabench第三方库代码，参考AISBench_VABench_快速上手.md
+
 （1）	Synchformer 目录在后续的下载的缓存中
 （2）	下载DNSMOS文件
+
 5、	下载必备权重、依赖、工具
 参考AISBench_VABench_快速上手 copy.md文档将vabench和aisbench依赖和权重都下载下来，准备步骤比较多。
 
