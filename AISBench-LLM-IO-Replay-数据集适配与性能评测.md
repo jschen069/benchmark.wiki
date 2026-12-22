@@ -1,16 +1,9 @@
 # AISBench LLM IO Replay 数据集适配与性能评测
 
-本文说明如何使用 AISBench 回放电信多轮对话数据，并对 OpenAI Chat Completions 兼容接口（包括 vLLM）进行并发性能评测。当前实现直接读取已经修复并校验过的 `_fix.txt` 文件；日志中的一条完整记录对应一次请求，多轮 `messages` 会作为一个整体发送，不会被拆成多个单轮请求。
-
-## 1. 已适配的数据集
-
-| 数据集 | Linux 路径示例 | 全量请求数 |
-| --- | --- | ---: |
-| s9fkf | `/data/s9fkf_input_14-25round_150users_2500_redacted.txt` | 2500 |
-| 79dw4 | `/data/79dw4_input_14-22round_150users_2300_redacted.txt` | 2300 |
+本文说明如何使用 AISBench 回放多轮对话数据，并对 OpenAI Chat Completions 兼容接口（包括 vLLM）进行并发性能评测。当前实现直接读取已经修复并校验过的 `_fix.txt` 文件；日志中的一条完整记录对应一次请求，多轮 `messages` 会作为一个整体发送，不会被拆成多个单轮请求。
 
 
-## 2. 前置条件
+## 1. 前置条件
 
 运行前确认：
 
@@ -26,11 +19,11 @@
 ais_bench/configs/performance_benchmark/llm_io_replay_glm51.py
 ```
 
-## 3. 配置方法
+## 2. 配置方法
 
 所有参数均在 `llm_io_replay_glm51.py` 中配置，不需要再导出 `AISBENCH_REPLAY_*` 环境变量。核心配置由 `datasets`、`models`、`summarizer` 和 `infer` 四部分组成。
 
-### 3.1 数据集配置
+### 2.1 数据集配置
 
 以 s9fkf 全量压测为例：
 
@@ -80,7 +73,7 @@ requests = 2300
 
 请保留 `infer_cfg.retriever={}`。AISBench 在加载完整配置时会访问该字段，删除后可能出现 `KeyError: 'retriever'`。
 
-### 3.2 服务及压测参数
+### 2.2 服务及压测参数
 
 ```python
 models = [
@@ -124,7 +117,7 @@ models = [
 
 如不需要网关认证，应按目标服务要求配置相关字段。原脚本虽然计算了 HMAC，但没有发送该计算结果；当前实现保持兼容，使用 `Authorization: <x_app_id>`，`x_app_key` 仅作为兼容配置保留。
 
-### 3.3 AISBench 编排配置
+### 2.3 AISBench 编排配置
 
 以下配置已经适配完成，通常不需要修改：
 
@@ -159,9 +152,9 @@ work_dir = "outputs/llm_io_replay/"
 
 该配置使用自定义性能汇总器，执行标准的 `Infer -> PerfViz` 流程，不依赖 OpenICL 的 tokenizer 性能汇总逻辑。
 
-## 4. 评测运行
+## 3. 评测运行
 
-### 4.1 冒烟验证
+### 3.1 冒烟验证
 
 首次接入新服务时，建议先将配置改为少量请求，例如：
 
@@ -180,10 +173,10 @@ ais_bench ais_bench/configs/performance_benchmark/llm_io_replay_glm51.py \
 
 确认请求能够成功、报告能够生成且模型返回内容符合预期后，再恢复全量请求数和目标并发数。
 
-### 4.2 s9fkf 全量压测
+### 3.2 s9fkf 全量压测
 
 ```python
-input_log_file = "/data/s9fkf_input_14-25round_150users_2500_redacted_fix.txt"
+input_log_file = "/data/test.txt"
 requests = 2500
 concurrent = 100
 ```
@@ -193,10 +186,10 @@ ais_bench ais_bench/configs/performance_benchmark/llm_io_replay_glm51.py \
   --mode perf
 ```
 
-### 4.3 79dw4 全量压测
+### 3.3 79dw4 全量压测
 
 ```python
-input_log_file = "/data/79dw4_input_14-22round_150users_2300_redacted_fix.txt"
+input_log_file = "/data/test2.txt"
 requests = 2300
 concurrent = 100
 ```
@@ -210,7 +203,7 @@ ais_bench ais_bench/configs/performance_benchmark/llm_io_replay_glm51.py \
 
 运行期间 CLI 会显示纯进度条和 `已完成数/总数`。`--mode perf` 会先执行请求回放，再进入 `PerfViz` 阶段生成性能汇总。
 
-## 5. 结果文件与指标
+## 4. 结果文件与指标
 
 每次运行会在工作目录下创建带时间戳的实验目录：
 
@@ -248,20 +241,9 @@ CLI 不再单独显示 `Error Summary` 表格。失败详情和错误分组仍�
 
 由于流式接口没有返回每一个输出 Token 的独立时间戳，本实现不展示 ITL；TPOT 根据生成阶段耗时和输出 Token 数推导。若服务未提供完整 usage，报告会标识 Token 来源为估算值，分析结果时应同时检查 `token_source`。
 
-## 6. 请求兼容行为
+## 5. 常见问题
 
-当前实现与原 `glm51_replay_v3.py` 保持以下关键行为一致：
-
-- 保留 `messages`、`tools`、`tool_choice`、`max_tokens` 和 `ignore_eos`。
-- 保留消息中的 `tool_calls`、`tool_call_id` 和 `name`。
-- 发送前移除 `reasoning_content`、`tool_stream` 和 `reasoning_effort`。
-- 默认在消息文本前增加脚本启动时间前缀。
-- 使用完整 SSE 事件解析流式响应，不依赖 TCP 分块边界。
-- 请求数超过数据量时，按照源文件顺序循环取数。
-
-## 7. 常见问题
-
-### 7.1 `KeyError: 'retriever'`
+### 5.1 `KeyError: 'retriever'`
 
 确认数据集配置中存在：
 
@@ -272,18 +254,18 @@ infer_cfg=dict(
 )
 ```
 
-### 7.2 模型名为空或接口返回 400
+### 5.2 模型名为空或接口返回 400
 
 确认 `models[0].model` 已设置为服务实际加载的模型名，并检查 `url`、`max_tokens`、`ignore_eos` 及认证字段是否符合服务要求。具体请求失败原因可在 `predictions` 或 `performances` 下的明细报告中查看。
 
-### 7.3 提示没有可回放请求
+### 53 提示没有可回放请求
 
 检查 `input_log_file` 是否为正确的 Linux 路径、文件是否可读，以及 `_fix.txt` 是否包含有效记录。正式压测建议保持 `on_error="raise"`，直接定位第一条异常数据。
 
-### 7.4 进度总数不正确
+### 5.4 进度总数不正确
 
 进度总数由 `requests` 决定；当 `requests=0` 时，使用实际加载的记录数。若设置了 `max_records`，实际加载量还会受到该值限制。
 
-### 7.5 Token 指标为估算值
+### 5.5 Token 指标为估算值
 
 优先让服务在响应中返回 OpenAI 兼容的 `usage`，特别是流式请求应支持 usage 回传。无法获取 usage 时，AISBench 会使用回退策略估算 Token，报告中的 `token_source` 会标记其来源。
