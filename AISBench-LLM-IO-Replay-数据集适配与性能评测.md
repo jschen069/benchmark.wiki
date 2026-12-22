@@ -1,6 +1,6 @@
 # AISBench LLM IO Replay 数据集适配与性能评测
 
-本文说明如何使用 AISBench 回放多轮对话数据，并对 OpenAI Chat Completions 兼容接口（包括 vLLM）进行并发性能评测。当前实现直接读取已经修复并校验过的 `_fix.txt` 文件；日志中的一条完整记录对应一次请求，多轮 `messages` 会作为一个整体发送，不会被拆成多个单轮请求。
+本文说明如何使用 AISBench 回放多轮对话数据，并对 OpenAI Chat Completions 兼容接口（包括 vLLM）进行并发性能评测。当前实现直接读取文件；日志中的一条完整记录对应一次请求，多轮 `messages` 会作为一个整体发送，不会被拆成多个单轮请求。
 
 
 ## 1. 前置条件
